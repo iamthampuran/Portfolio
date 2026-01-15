@@ -1,0 +1,38 @@
+<section id="contact" class="section reveal" aria-label="Contact" ngNonBindable>
+  <div class="container">
+    <header class="section-header">
+      <h2><i class="fa-solid fa-envelope"></i> Contact</h2>
+      <p class="lead">Let's connect.</p>
+    </header>
+
+    <div class="contact-grid">
+      <!-- Replace the placeholders below with your own profiles -->
+      <div class="card info">
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i> {{EMAIL}}</li>
+          <li><i class="fa-brands fa-linkedin"></i> {{LINKEDIN}}</li>
+          <li><i class="fa-brands fa-github"></i> {{GITHUB}}</li>
+        </ul>
+      </div>
+      <form class="card form" (submit)="$event.preventDefault()">
+        <div class="row">
+          <label>
+            <span>Name</span>
+            <input type="text" placeholder="Your name" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" placeholder="you@example.com" />
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea rows="5" placeholder="Say hello..."></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary">Send</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

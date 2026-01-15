@@ -1,0 +1,167 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.container {
+  @include container;
+}
+
+.section-header {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: $space-2;
+  
+  h2 {
+    @include section-title;
+    
+    i {
+      margin-right: $space-2;
+      color: $accent-700;
+      font-size: 0.9em;
+      opacity: 0.9;
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) .section-header h2 {
+  color: $dark-text-900;
+  
+  i {
+    color: $dark-accent-500;
+    opacity: 1;
+  }
+}
+
+.contact-grid {
+  margin-top: $space-4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+  
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include card;
+}
+
+:host-context([data-theme="dark"]) .card {
+  background: $dark-surface;
+  border-color: $dark-border;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.info {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: $space-2;
+  }
+  
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $text-700;
+  }
+  
+  i {
+    color: $accent-600;
+  }
+}
+
+:host-context([data-theme="dark"]) .info {
+  li {
+    color: $dark-text-700;
+  }
+  
+  i {
+    color: $dark-accent-600;
+  }
+}
+
+.form {
+  display: grid;
+  gap: $space-2;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: $text-700;
+}
+
+input,
+textarea {
+  border: 1px solid $border;
+  border-radius: $radius-12;
+  padding: 10px 12px;
+  font: inherit;
+  color: $text-900;
+  background: $bg-subtle;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $accent-600;
+    box-shadow: 0 0 0 4px $surface-accent-weak;
+  }
+}
+
+:host-context([data-theme="dark"]) {
+  label {
+    color: $dark-text-700;
+  }
+  
+  input,
+  textarea {
+    color: $dark-text-900;
+    background: $dark-bg-subtle;
+    border-color: $dark-border;
+    
+    &:focus {
+      border-color: $dark-accent-600;
+      box-shadow: 0 0 0 4px $dark-surface-accent-weak;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  @include button-base;
+  
+  &.primary {
+    @include button-primary;
+  }
+}
+
+:host-context([data-theme="dark"]) .btn.primary {
+  background: $dark-accent-600;
+  
+  &:hover {
+    background: $dark-accent-700;
+  }
+}

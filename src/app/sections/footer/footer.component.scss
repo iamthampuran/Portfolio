@@ -1,0 +1,68 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.footer {
+  background: $surface;
+  border-top: 1px solid $border;
+}
+
+:host-context([data-theme="dark"]) .footer {
+  background: $dark-surface;
+  border-top-color: $dark-border;
+}
+
+.container {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: $space-3;
+  gap: $space-3;
+  
+  @include mobile {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+.left {
+  color: $text-600;
+  font-size: 0.9375rem;
+}
+
+.right {
+  display: flex;
+  gap: $space-2;
+  
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: $radius-full;
+    color: $text-700;
+    transition: all 180ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    &:hover {
+      color: $accent-600;
+      background: $surface-accent-weak;
+      transform: translateY(-2px);
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) {
+  .left {
+    color: $dark-text-600;
+  }
+  
+  .right a {
+    color: $dark-text-700;
+    
+    &:hover {
+      color: $dark-accent-600;
+      background: $dark-surface-accent-weak;
+    }
+  }
+}

@@ -1,0 +1,106 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: $surface;
+}
+
+:host-context([data-theme="dark"]) .section {
+  background: $dark-surface;
+}
+
+.container {
+  @include container;
+}
+
+.section-header {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: $space-2;
+  
+  h2 {
+    @include section-title;
+    
+    i {
+      margin-right: $space-2;
+      color: $accent-700;
+      font-size: 0.9em;
+      opacity: 0.9;
+    }
+  }
+  
+  .lead {
+    color: $text-600;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+}
+
+:host-context([data-theme="dark"]) .section-header {
+  h2 {
+    color: $dark-text-900;
+    
+    i {
+      color: $dark-accent-500;
+      opacity: 1;
+    }
+  }
+  
+  .lead {
+    color: $dark-text-600;
+  }
+}
+
+.tech-grid {
+  margin-top: $space-5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  justify-content: center;
+  
+  @include mobile {
+    justify-content: flex-start;
+  }
+}
+
+.tech {
+  @include card;
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  width: auto;
+  white-space: nowrap;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: $shadow;
+  }
+  
+  i {
+    font-size: 1.25rem;
+    color: $accent-600;
+  }
+  
+  span {
+    font-weight: 600;
+    color: $text-700;
+  }
+}
+
+:host-context([data-theme="dark"]) .tech {
+  background: $dark-surface;
+  border-color: $dark-border;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  
+  i {
+    color: $dark-accent-600;
+  }
+  
+  span {
+    color: $dark-text-700;
+  }
+}

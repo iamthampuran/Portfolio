@@ -1,0 +1,161 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav {
+  transition: background 240ms ease, box-shadow 240ms ease;
+  background: rgba($bg, 0.95);
+  border-bottom: 1px solid transparent;
+}
+
+:host.scrolled .nav {
+  background: rgba($bg, 0.95);
+  backdrop-filter: saturate(1.2) blur(12px);
+  box-shadow: $shadow-soft;
+  border-bottom-color: $border;
+}
+
+:host-context([data-theme="dark"]) .nav {
+  background: rgba($dark-bg, 0.95);
+}
+
+:host-context([data-theme="dark"]):host.scrolled .nav {
+  background: rgba($dark-bg, 0.95);
+  border-bottom-color: $dark-border;
+}
+
+.container {
+  @include container;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: $space-3;
+  padding-block: $space-2;
+  
+  @include tablet {
+    grid-template-columns: auto auto;
+    .links { display: none; }
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  font-weight: 700;
+  
+  .logo {
+    color: $accent-600;
+    font-size: 1.25rem;
+  }
+  
+  .name {
+    font-family: $font-display;
+    letter-spacing: -0.02em;
+  }
+}
+
+:host-context([data-theme="dark"]) .brand .logo {
+  color: $dark-accent-600;
+}
+
+.links {
+  display: flex;
+  justify-content: center;
+  gap: $space-3;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  
+  button {
+    background: transparent;
+    border: 0;
+    color: $text-600;
+    padding: $space-1 $space-2;
+    border-radius: $radius-8;
+    transition: all 180ms ease;
+    cursor: pointer;
+    font-weight: 500;
+    
+    &:hover,
+    &:focus-visible {
+      color: $text-900;
+      background: $surface-hover;
+    }
+    
+    &.active {
+      color: $accent-700;
+      background: $surface-accent-weak;
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) .links button {
+  color: $dark-text-600;
+  
+  &:hover,
+  &:focus-visible {
+    color: $dark-text-900;
+    background: $dark-surface-hover;
+  }
+  
+  &.active {
+    color: $dark-accent-600;
+    background: $dark-surface-accent-weak;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: $radius-full;
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-700;
+    cursor: pointer;
+    transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+    font-size: 1rem;
+    
+    &:hover {
+      background: $surface-hover;
+      border-color: $accent-600;
+      color: $accent-600;
+      transform: rotate(15deg);
+    }
+  }
+  
+  .btn {
+    @include button-base;
+    
+    &.primary { @include button-primary; }
+    &.ghost { @include button-ghost; }
+  }
+  
+  @include mobile {
+    .ghost { display: none; }
+  }
+}
+
+:host-context([data-theme="dark"]) .actions .theme-toggle {
+  border-color: $dark-border;
+  color: $dark-text-700;
+  
+  &:hover {
+    background: $dark-surface-hover;
+    border-color: $dark-accent-600;
+    color: $dark-accent-600;
+  }
+}

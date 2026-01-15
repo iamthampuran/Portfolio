@@ -1,0 +1,24 @@
+<nav class="nav" aria-label="Primary">
+  <div class="container">
+    <div class="brand" ngNonBindable>
+      <span class="logo"><i class="fa-brands fa-angular"></i></span>
+      <span class="name">{{NAME}}</span>
+    </div>
+    <ul class="links">
+      <li><button type="button" (click)="scrollTo('hero')" [class.active]="activeId==='hero'">Home</button></li>
+      <li><button type="button" (click)="scrollTo('about')" [class.active]="activeId==='about'">About</button></li>
+      <li><button type="button" (click)="scrollTo('projects')" [class.active]="activeId==='projects'">Projects</button></li>
+      <li><button type="button" (click)="scrollTo('experience')" [class.active]="activeId==='experience'">Experience</button></li>
+      <li><button type="button" (click)="scrollTo('contact')" [class.active]="activeId==='contact'">Contact</button></li>
+    </ul>
+    <div class="actions">
+      <button 
+        type="button" 
+        class="theme-toggle" 
+        (click)="themeService.toggleTheme()"
+        [attr.aria-label]="themeService.isDarkMode() ? 'Switch to light mode' : 'Switch to dark mode'">
+        <i [class]="themeService.isDarkMode() ? 'fa-solid fa-sun' : 'fa-solid fa-moon'"></i>
+      </button>
+    </div>
+  </div>
+</nav>
