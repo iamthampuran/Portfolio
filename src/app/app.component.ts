@@ -6,13 +6,15 @@ import { ProjectsComponent } from './sections/projects/projects.component';
 import { ExperienceComponent } from './sections/experience/experience.component';
 import { ContactComponent } from './sections/contact/contact.component';
 import { FooterComponent } from './sections/footer/footer.component';
+import { ToastContainerComponent } from './shared/toast.component';
 import { ScrollSpyService } from './shared/scroll-spy.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent, ExperienceComponent, ContactComponent, FooterComponent],
+  imports: [NavbarComponent, HeroComponent, AboutComponent, ProjectsComponent, ExperienceComponent, ContactComponent, FooterComponent, ToastContainerComponent],
   template: `
+    <app-toast-container></app-toast-container>
     <app-navbar></app-navbar>
     <main>
       <app-hero></app-hero>
