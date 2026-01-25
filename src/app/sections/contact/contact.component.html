@@ -1,0 +1,53 @@
+<section id="contact" class="section reveal" aria-label="Contact">
+  <div class="container">
+    <header class="section-header">
+      <h2><i class="fa-solid fa-envelope"></i> Contact</h2>
+      <p class="lead">Let's connect.</p>
+    </header>
+
+    <div class="contact-grid">
+      <!-- Replace the placeholders below with your own profiles -->
+      <div class="card info">
+        <ul>
+          <li><i class="fa-solid fa-envelope"></i><a href="mailto:amoghsthampuran@gmail.com">{{ email }}</a></li>
+          <li><i class="fa-brands fa-linkedin"></i> <a href="https://www.linkedin.com/in/amogh-s-thampuran-ab427b190/" target="_blank" rel="noopener noreferrer">{{ linkedIn }}</a></li>
+          <li><i class="fa-brands fa-github"></i> <a href="https://github.com/iamthampuran" target="_blank" rel="noopener noreferrer">{{ github }}</a></li>
+        </ul>
+      </div>
+      <form class="card form" (ngSubmit)="onSubmit()">
+        <div class="row">
+          <label>
+            <span>Name</span>
+            <input type="text" placeholder="Your name" [(ngModel)]="formData.name" name="name" required />
+          </label>
+          <label>
+            <span>Email</span>
+            <input type="email" placeholder="you@example.com" [(ngModel)]="formData.email" name="email" required />
+          </label>
+        </div>
+        <label>
+          <span>Message</span>
+          <textarea rows="5" placeholder="Say hello..." [(ngModel)]="formData.message" name="message" required></textarea>
+        </label>
+        <div class="actions">
+          <button type="submit" class="btn primary" [disabled]="isLoading">{{ isLoading ? 'Sending...' : 'Send' }}</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+  <!-- Informational modal for email sending status -->
+  <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>{{ modalTitle }}</h3>
+      </header>
+      <div class="modal-body">
+        <p>{{ modalMessage }}</p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn" (click)="closeModal()">Close</button>
+      </footer>
+    </div>
+  </div>

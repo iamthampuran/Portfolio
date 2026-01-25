@@ -1,0 +1,185 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+  background: $surface;
+}
+
+:host-context([data-theme="dark"]) .section {
+  background: $dark-surface;
+}
+
+.container {
+  @include container;
+}
+
+.section-header {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: $space-2;
+  
+  h2 {
+    @include section-title;
+    
+    i {
+      margin-right: $space-2;
+      color: $accent-700;
+      font-size: 0.9em;
+      opacity: 0.9;
+    }
+  }
+  
+  .lead {
+    color: $text-600;
+    font-size: 1.0625rem;
+  }
+}
+
+:host-context([data-theme="dark"]) .section-header {
+  h2 {
+    color: $dark-text-900;
+    
+    i {
+      color: $dark-accent-500;
+      opacity: 1;
+    }
+  }
+  
+  .lead {
+    color: $dark-text-600;
+  }
+}
+
+.timeline {
+  margin-top: $space-5;
+  position: relative;
+  display: grid;
+  gap: $space-4;
+  max-width: 800px;
+  margin-inline: auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: $border;
+  
+  @include mobile {
+    left: 10px;
+  }
+}
+
+:host-context([data-theme="dark"]) .timeline::before {
+  background: $dark-border;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: $space-2;
+  
+  @include mobile {
+    grid-template-columns: 24px 1fr;
+    gap: $space-2;
+  }
+}
+
+.marker {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: $accent-600;
+  box-shadow: 0 0 0 4px $surface-accent-weak;
+  margin-top: 6px;
+  z-index: 1;
+  
+  @include mobile {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+:host-context([data-theme="dark"]) .marker {
+  background: $dark-accent-600;
+  box-shadow: 0 0 0 4px $dark-surface-accent-weak;
+}
+
+.content {
+  @include card;
+  transition: all 220ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  &:hover {
+    transform: translateX(4px);
+    box-shadow: $shadow;
+  }
+}
+
+:host-context([data-theme="dark"]) .content {
+  background: $dark-surface;
+  border-color: $dark-border;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+  align-items: baseline;
+  
+  @include mobile {
+    flex-direction: column;
+    gap: $space-1;
+  }
+}
+
+.role {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: $text-900;
+}
+
+.company {
+  color: $text-700;
+  font-weight: 600;
+}
+
+.duration {
+  margin-left: auto;
+  color: $text-600;
+  font-size: 0.9375rem;
+  
+  @include mobile {
+    margin-left: 0;
+  }
+}
+
+.desc {
+  color: $text-600;
+  margin-top: $space-2;
+  line-height: 1.6;
+}
+
+:host-context([data-theme="dark"]) {
+  .role {
+    color: $dark-text-900;
+  }
+  
+  .company {
+    color: $dark-text-700;
+  }
+  
+  .duration {
+    color: $dark-text-600;
+  }
+  
+  .desc {
+    color: $dark-text-600;
+  }
+}

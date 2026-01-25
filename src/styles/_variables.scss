@@ -1,0 +1,61 @@
+// Design tokens: colors, spacing, typography, radii, shadows, breakpoints
+
+// Light theme colors
+$bg: #ffffff;
+$bg-subtle: #f8f9fb;
+$surface: #f8f9fb;
+$surface-hover: rgba(0,0,0,0.04);
+$surface-accent-weak: rgba(99, 102, 241, 0.10);
+$text-900: #0f172a;
+$text-800: #1f2937;
+$text-700: #334155;
+$text-600: #64748b;
+$accent-600: #6366f1;
+$accent-700: #4f46e5;
+$accent-500: #8b5cf6;
+$border: #e5e7eb;
+
+// Dark theme colors
+$dark-bg: #0f172a;
+$dark-bg-subtle: #1e293b;
+$dark-surface: #1e293b;
+$dark-surface-hover: rgba(255,255,255,0.06);
+$dark-surface-accent-weak: rgba(99, 102, 241, 0.15);
+$dark-text-900: #f8fafc;
+$dark-text-800: #e2e8f0;
+$dark-text-700: #cbd5e1;
+$dark-text-600: #94a3b8;
+$dark-accent-600: #818cf8;
+$dark-accent-700: #6366f1;
+$dark-accent-500: #a78bfa;
+$dark-border: #334155;
+
+// Spacing (8px / 16px system)
+$space-1: 8px;
+$space-2: 16px;
+$space-3: 24px;
+$space-4: 32px;
+$space-5: 40px;
+$space-6: 56px;
+$space-8: 80px;
+
+// Typography
+$font-sans: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+$font-display: 'Inter Tight', $font-sans;
+
+// Radii
+$radius-8: 8px;
+$radius-12: 12px;
+$radius-16: 16px;
+$radius-full: 9999px;
+
+// Shadows
+$shadow-soft: 0 6px 20px rgba(0,0,0,0.08);
+$shadow: 0 10px 30px rgba(0,0,0,0.12);
+$shadow-hover: 0 12px 36px rgba(0,0,0,0.14);
+
+// Breakpoints
+$bp-mobile: 640px;
+$bp-tablet: 768px;
+$bp-desktop: 1024px;
+$bp-wide: 1280px;

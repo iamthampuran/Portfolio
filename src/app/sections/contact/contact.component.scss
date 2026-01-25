@@ -1,0 +1,263 @@
+@use '../../../styles/variables' as *;
+@use '../../../styles/mixins' as *;
+
+.section {
+  @include section-padding;
+}
+
+.container {
+  @include container;
+}
+
+.section-header {
+  max-width: 860px;
+  margin: 0 auto;
+  text-align: center;
+  display: grid;
+  gap: $space-2;
+  
+  h2 {
+    @include section-title;
+    
+    i {
+      margin-right: $space-2;
+      color: $accent-700;
+      font-size: 0.9em;
+      opacity: 0.9;
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) .section-header h2 {
+  color: $dark-text-900;
+  
+  i {
+    color: $dark-accent-500;
+    opacity: 1;
+  }
+}
+
+.contact-grid {
+  margin-top: $space-4;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-3;
+  
+  @include tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  @include card;
+}
+
+:host-context([data-theme="dark"]) .card {
+  background: $dark-surface;
+  border-color: $dark-border;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+.info {
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: $space-2;
+  }
+  
+  li {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    color: $text-700;
+  }
+  
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  i {
+    color: $accent-600;
+  }
+}
+
+:host-context([data-theme="dark"]) .info {
+  li {
+    color: $dark-text-700;
+  }
+  
+  i {
+    color: $dark-accent-600;
+  }
+}
+
+.form {
+  display: grid;
+  gap: $space-2;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: $space-2;
+  
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  color: $text-700;
+}
+
+input,
+textarea {
+  border: 1px solid $border;
+  border-radius: $radius-12;
+  padding: 10px 12px;
+  font: inherit;
+  color: $text-900;
+  background: $bg-subtle;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+  
+  &:focus {
+    outline: none;
+    border-color: $accent-600;
+    box-shadow: 0 0 0 4px $surface-accent-weak;
+  }
+}
+
+:host-context([data-theme="dark"]) {
+  label {
+    color: $dark-text-700;
+  }
+  
+  input,
+  textarea {
+    color: $dark-text-900;
+    background: $dark-bg-subtle;
+    border-color: $dark-border;
+    
+    &:focus {
+      border-color: $dark-accent-600;
+      box-shadow: 0 0 0 4px $dark-surface-accent-weak;
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn {
+  @include button-base;
+  
+  &.primary {
+    @include button-primary;
+    
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.message {
+  margin-top: $space-2;
+  padding: 12px 16px;
+  border-radius: $radius-12;
+  font-size: 0.875rem;
+  
+  &.success {
+    background-color: #dcfce7;
+    color: #166534;
+    border: 1px solid #86efac;
+  }
+  
+  &.error {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+  }
+}
+
+:host-context([data-theme="dark"]) {
+  .message {
+    &.success {
+      background-color: #064e3b;
+      color: #d1fae5;
+      border-color: #6ee7b7;
+    }
+    
+    &.error {
+      background-color: #7f1d1d;
+      color: #fecaca;
+      border-color: #f87171;
+    }
+  }
+}
+
+:host-context([data-theme="dark"]) .btn.primary {
+  background: $dark-accent-600;
+  
+  &:hover {
+    background: $dark-accent-700;
+  }
+}
+
+/* Modal styles (centered popup) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.6);
+  z-index: 2147483650;
+  padding: 24px;
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: $radius-16;
+  background: #ffffff;
+  color: $text-900;
+  border: 1px solid $border;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+  padding: 20px;
+}
+
+.modal-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.125rem;
+}
+
+.modal-body {
+  font-size: 0.95rem;
+  color: inherit;
+  margin-bottom: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal .btn {
+  margin-left: 8px;
+}
+
+:host-context([data-theme="dark"]) .modal {
+  background: $dark-surface;
+  color: $dark-text-900;
+  border-color: $dark-border;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
