@@ -34,6 +34,9 @@ export class ContactComponent {
   
   isLoading: boolean = false;
   errorMessage: string = '';
+  isModalOpen: boolean = false;
+  modalTitle: string = 'Email Sending Functionality is InProgress';
+  modalMessage: string = 'The email sending backend (Azure Function) is not yet deployed. Your message will not be sent right now; please use the contact links or try again later.';
 
   constructor(
     private contactService: ContactService,
@@ -45,24 +48,32 @@ export class ContactComponent {
       this.toastService.error('Please fill in all fields');
       return;
     }
+    // Show informational modal while backend is not deployed.
+    this.modalTitle = 'Email Sending Functionality is InProgress';
+    this.modalMessage = 'The email sending backend (Azure Function) is not yet deployed. Your message will not be sent right now; please use the contact links in the card or try again later.';
+    this.isModalOpen = true;
 
-    this.isLoading = true;
-    this.errorMessage = '';
+    // this.isLoading = true;
+    // this.errorMessage = '';
 
-    this.contactService.sendEmail(this.formData).subscribe({
-      next: (response) => {
-        console.log('Email sent successfully:', response);
-        this.isLoading = false;
-        this.toastService.success('Email sent successfully!');
-        this.resetForm();
-      },
-      error: (error) => {
-        console.log('Error sending email:', error);
-        this.isLoading = false;
-        this.toastService.error('Failed to send email. Please try again.');
-        console.error('Error sending email:', error);
-      }
-    });
+    // this.contactService.sendEmail(this.formData).subscribe({
+    //   next: (response) => {
+    //     console.log('Email sent successfully:', response);
+    //     this.isLoading = false;
+    //     this.toastService.success('Email sent successfully!');
+    //     this.resetForm();
+    //   },
+    //   error: (error) => {
+    //     console.log('Error sending email:', error);
+    //     this.isLoading = false;
+    //     this.toastService.error('Failed to send email. Please try again.');
+    //     console.error('Error sending email:', error);
+    //   }
+    // });
+  }
+
+  closeModal(): void {
+    this.isModalOpen = false;
   }
 
   private isFormValid(): boolean {

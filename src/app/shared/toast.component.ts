@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ToastService, Toast } from './toast.service';
 
@@ -13,6 +13,9 @@ import { ToastService, Toast } from './toast.service';
         class="toast"
         [ngClass]="'toast-' + toast.type"
         [@slideIn]
+        [style.backgroundColor]="bgColor(toast.type)"
+        [style.color]="fgColor(toast.type)"
+        [style.border]="borderStyle(toast.type)"
       >
         {{ toast.message }}
         <button class="toast-close" (click)="toastService.remove(toast.id)">×</button>
@@ -21,14 +24,16 @@ import { ToastService, Toast } from './toast.service';
   `,
   styles: [`
     .toast-container {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      z-index: 9999;
+      position: fixed !important;
+      top: 20px !important;
+      right: 20px !important;
+      z-index: 2147483647 !important;
       display: flex;
       flex-direction: column;
       gap: 12px;
       pointer-events: none;
+      -webkit-transform: translateZ(0);
+      transform: translateZ(0);
     }
 
     .toast {
@@ -44,6 +49,8 @@ import { ToastService, Toast } from './toast.service';
       font-weight: 500;
       pointer-events: auto;
       animation: slideInRight 0.3s ease-out;
+      will-change: transform, opacity;
+      -webkit-backface-visibility: hidden;
     }
 
     .toast-success {
@@ -131,11 +138,42 @@ import { ToastService, Toast } from './toast.service';
 export class ToastContainerComponent implements OnInit {
   toasts: Toast[] = [];
 
-  constructor(public toastService: ToastService) {}
+  constructor(public toastService: ToastService, private cdr: ChangeDetectorRef) {}
 
   ngOnInit(): void {
     this.toastService.toasts.subscribe(toasts => {
       this.toasts = toasts;
+      this.cdr.detectChanges();
     });
+  }
+
+  bgColor(type: Toast['type']): string {
+    switch (type) {
+      case 'success': return '#dcfce7';
+      case 'error': return '#fee2e2';
+      case 'info': return '#dbeafe';
+      case 'warning': return '#fef3c7';
+      default: return '#ffffff';
+    }
+  }
+
+  fgColor(type: Toast['type']): string {
+    switch (type) {
+      case 'success': return '#166534';
+      case 'error': return '#991b1b';
+      case 'info': return '#1e40af';
+      case 'warning': return '#92400e';
+      default: return '#111827';
+    }
+  }
+
+  borderStyle(type: Toast['type']): string {
+    switch (type) {
+      case 'success': return '1px solid #86efac';
+      case 'error': return '1px solid #fca5a5';
+      case 'info': return '1px solid #93c5fd';
+      case 'warning': return '1px solid #fcd34d';
+      default: return '1px solid rgba(0,0,0,0.08)';
+    }
   }
 }

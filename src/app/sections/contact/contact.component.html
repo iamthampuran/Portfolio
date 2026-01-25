@@ -36,3 +36,18 @@
     </div>
   </div>
 </section>
+
+  <!-- Informational modal for email sending status -->
+  <div class="modal-overlay" *ngIf="isModalOpen" (click)="closeModal()">
+    <div class="modal" (click)="$event.stopPropagation()">
+      <header class="modal-header">
+        <h3>{{ modalTitle }}</h3>
+      </header>
+      <div class="modal-body">
+        <p>{{ modalMessage }}</p>
+      </div>
+      <footer class="modal-footer">
+        <button type="button" class="btn" (click)="closeModal()">Close</button>
+      </footer>
+    </div>
+  </div>

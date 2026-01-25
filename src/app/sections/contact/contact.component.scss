@@ -210,3 +210,54 @@ textarea {
     background: $dark-accent-700;
   }
 }
+
+/* Modal styles (centered popup) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2,6,23,0.6);
+  z-index: 2147483650;
+  padding: 24px;
+}
+
+.modal {
+  width: min(720px, 100%);
+  max-height: 90vh;
+  overflow: auto;
+  border-radius: $radius-16;
+  background: #ffffff;
+  color: $text-900;
+  border: 1px solid $border;
+  box-shadow: 0 12px 40px rgba(2,6,23,0.6);
+  padding: 20px;
+}
+
+.modal-header h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.125rem;
+}
+
+.modal-body {
+  font-size: 0.95rem;
+  color: inherit;
+  margin-bottom: 16px;
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal .btn {
+  margin-left: 8px;
+}
+
+:host-context([data-theme="dark"]) .modal {
+  background: $dark-surface;
+  color: $dark-text-900;
+  border-color: $dark-border;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+}
